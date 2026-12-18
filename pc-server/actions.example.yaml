@@ -1,0 +1,55 @@
+# Copy to actions.yaml and edit. Restart the server to apply changes.
+# Only actions listed here can ever be triggered from the phone.
+# Types: launch | open | script | hotkey | media | builtin
+actions:
+  - {id: lock_pc, label: Lock PC, icon: lock, category: system, confirm: true, type: builtin, name: lock_pc}
+  - {id: mute_mic, label: Mute mic, icon: mic_off, category: audio, type: builtin, name: mic_mute_toggle}
+  - {id: play_pause, label: Play / Pause, icon: play_pause, category: media, type: media, key: play_pause}
+  - {id: next_track, label: Next track, icon: skip_next, category: media, type: media, key: next}
+  - {id: desktop_next, label: Next desktop, icon: desktop, category: system, type: hotkey, keys: [win, ctrl, right]}
+  - {id: desktop_prev, label: Prev desktop, icon: desktop, category: system, type: hotkey, keys: [win, ctrl, left]}
+  - {id: open_documents, label: Documents, icon: folder, category: files, type: open, path: 'C:\Users\Public\Documents'}
+  - {id: notepad, label: Notepad, icon: app, category: apps, type: launch, path: 'C:\Windows\notepad.exe'}
+  # Scripts must live in the scripts/ folder next to the server.
+  - {id: hello_script, label: Hello script, icon: script, category: tools, type: script, file: example.bat}
+
+# Long-running processes to alert you about on the phone when they exit.
+# `match` is a case-insensitive substring of the process name or command line.
+# Processes that ran less than 60 s never alert.
+# watch:
+#   - {name: Training run, match: train.py}
+#   - {name: Render, match: blender}
+
+# Keys shown in the phone's "Auto" section while that program is in front on the PC.
+profiles:
+  - name: VS Code
+    processes: [Code.exe]
+    actions:
+      - {id: code_run, label: Run, icon: play, category: auto, type: hotkey, keys: [ctrl, f5]}
+      - {id: code_terminal, label: Terminal, icon: script, category: auto, type: hotkey, keys: [ctrl, j]}
+      - {id: code_save, label: Save, icon: folder, category: auto, type: hotkey, keys: [ctrl, s]}
+      - {id: code_format, label: Format, icon: app, category: auto, type: hotkey, keys: [shift, alt, f]}
+  - name: Browser
+    processes: [chrome.exe, msedge.exe, firefox.exe, brave.exe]
+    actions:
+      - {id: web_new_tab, label: New tab, icon: app, category: auto, type: hotkey, keys: [ctrl, t]}
+      - {id: web_close_tab, label: Close tab, icon: app, category: auto, confirm: true, type: hotkey, keys: [ctrl, w]}
+      - {id: web_reload, label: Reload, icon: app, category: auto, type: hotkey, keys: [ctrl, r]}
+      - {id: web_next_tab, label: Next tab, icon: skip_next, category: auto, type: hotkey, keys: [ctrl, tab]}
+  - name: Spotify
+    processes: [Spotify.exe]
+    actions:
+      - {id: spot_up, label: Volume up, icon: volume_up, category: auto, type: media, key: volume_up}
+      - {id: spot_down, label: Volume down, icon: volume_down, category: auto, type: media, key: volume_down}
+      - {id: spot_mute, label: Mute, icon: volume_off, category: auto, type: media, key: mute}
+
+# The "Project" tab: one git repository (read, and fast-forward only) and its launch keys.
+project:
+  name: my-project
+  path: 'C:\path\to\your\project'
+  actions:
+    - {id: proj_vscode, label: VS Code, icon: script, category: project, type: launch, path: 'C:\Users\YOU\AppData\Local\Programs\Microsoft VS Code\Code.exe', args: ['C:\path\to\your\project']}
+    - {id: proj_github, label: GitHub, icon: github, category: project, type: open, path: 'https://github.com'}
+    - {id: proj_colab, label: Colab, icon: colab, category: project, type: open, path: 'https://colab.research.google.com'}
+    - {id: proj_kaggle, label: Kaggle, icon: kaggle, category: project, type: open, path: 'https://www.kaggle.com/code'}
+    - {id: proj_code_mode, label: Code mode, icon: play, category: project, type: group, actions: [proj_vscode, proj_github]}

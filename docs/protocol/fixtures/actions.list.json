@@ -1,0 +1,1 @@
+{"v":1,"type":"actions.list","ts":1734200000,"payload":{"actions":[{"id":"mute_mic","label":"Mute mic","icon":"mic_off","category":"audio","confirm":false},{"id":"lock_pc","label":"Lock PC","icon":"lock","category":"system","confirm":true}]}}

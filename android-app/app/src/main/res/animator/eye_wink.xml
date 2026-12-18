@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Opens like the other eye, then closes briefly (the wink) and opens again. Ends before the 1 s splash limit. -->
+<set xmlns:android="http://schemas.android.com/apk/res/android" android:ordering="sequentially">
+    <objectAnimator
+        android:propertyName="scaleY"
+        android:valueFrom="0.06"
+        android:valueTo="1"
+        android:valueType="floatType"
+        android:duration="350"
+        android:interpolator="@android:interpolator/overshoot" />
+    <objectAnimator
+        android:propertyName="scaleY"
+        android:valueFrom="1"
+        android:valueTo="0.1"
+        android:valueType="floatType"
+        android:startOffset="120"
+        android:duration="110"
+        android:interpolator="@android:interpolator/accelerate_quad" />
+    <objectAnimator
+        android:propertyName="scaleY"
+        android:valueFrom="0.1"
+        android:valueTo="1"
+        android:valueType="floatType"
+        android:startOffset="160"
+        android:duration="180"
+        android:interpolator="@android:interpolator/overshoot" />
+</set>

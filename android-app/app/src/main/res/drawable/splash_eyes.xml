@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<animated-vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:drawable="@drawable/splash_eyes_static">
+    <target android:name="eyeLeft" android:animation="@animator/eye_wake_up" />
+    <target android:name="eyeRight" android:animation="@animator/eye_wink" />
+</animated-vector>

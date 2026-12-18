@@ -1,0 +1,1 @@
+{"v":1,"type":"stats","ts":1734200001,"payload":{"cpu":{"usage":34,"tempC":null},"ram":{"usedGb":18.2,"totalGb":32},"gpu":{"usage":97,"memUsedGb":9.1,"memTotalGb":12,"tempC":72}}}
